@@ -1,26 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import { Inter, Space_Grotesk, Geist_Mono } from 'next/font/google'
 import './globals.css'
-
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-  display: 'swap',
-})
-
-const spaceGrotesk = Space_Grotesk({
-  variable: '--font-space-grotesk',
-  subsets: ['latin'],
-  display: 'swap',
-})
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: 'Zenrth — Photo Pipeline',
@@ -47,10 +28,7 @@ export default function RootLayout({
   children: ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} bg-paper`}
-    >
+    <html lang="en" className="bg-paper">
       <body className="font-sans antialiased bg-paper text-ink">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
